@@ -1,12 +1,9 @@
+<script>
 (() => {
-  const script = document.currentScript;
-  const API = (script?.dataset?.api || "").replace(/\/+$/, "");
-  if (!API) return;
-
+  const API = "https://techankur-chatbot.ranaak121235.workers.dev";
   const LOGO =
-    script?.dataset?.logo ||
     "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6aGz_peSZyaWQNeWpo44DnxdibHIftr34e7Buz8WiEcxZaEoVBo7fjWGELzBO-K8-vbs6c3AHoEbKBmcFmRzgIMjvw-IiciKhojBZVSO7U5YVsq9uP0NPS6n09VxsW6OYjPSh4XQE7cWknBWNNRwF_u9LZahcER6CDKWSb5H0DsI3XfUEaB9eQVLYH7E/s1600/20240213_134834.png";
-  const BRAND = script?.dataset?.brand || "Tech Ankur";
+  const BRAND = "Tech Ankur";
   const FALLBACK_COLOR = "#a6d571";
 
   const BOT_SVG = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></svg>`;
@@ -17,7 +14,6 @@
   const style = document.createElement("style");
   style.textContent = `
     :root { --ta-accent: ${FALLBACK_COLOR}; }
-
     #ta-cb-btn {
       position: fixed; right: 18px; bottom: 18px; width: 56px; height: 56px;
       border-radius: 50%; border: 0; padding: 0;
@@ -28,7 +24,6 @@
       transition: transform .2s ease, background .25s ease;
     }
     #ta-cb-btn:hover { transform: scale(1.06); }
-
     #ta-cb-box {
       position: fixed; right: 18px; bottom: 84px; width: 330px; max-width: calc(100vw - 32px);
       height: 440px; max-height: calc(100vh - 110px); border-radius: 16px;
@@ -37,10 +32,7 @@
       font-family: system-ui, -apple-system, sans-serif; border: 1px solid rgba(0,0,0,.08);
       transition: background .25s ease, color .25s ease;
     }
-    #ta-cb-box.ta-dark {
-      background: #1a1b1f; color: #f3f4f6; border-color: rgba(255,255,255,.12);
-    }
-
+    #ta-cb-box.ta-dark { background: #1a1b1f; color: #f3f4f6; border-color: rgba(255,255,255,.12); }
     #ta-cb-head {
       background: var(--ta-accent); color: #111; padding: 10px 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -53,7 +45,6 @@
     }
     .ta-head-title { font-size: 14px; font-weight: 700; line-height: 1.15; }
     .ta-head-sub { font-size: 11px; opacity: .85; }
-
     #ta-cb-msgs {
       flex: 1; overflow-y: auto; padding: 12px; display: flex;
       flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.5;
@@ -65,24 +56,13 @@
       width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
       border: 1.5px solid var(--ta-accent);
     }
-    .ta-bubble {
-      padding: 8px 11px; border-radius: 12px; white-space: pre-wrap; word-wrap: break-word;
-    }
-    .ta-bubble strong {
-      font-weight: 700;
-      border-bottom: 1.5px solid var(--ta-accent);
-      padding-bottom: 0.5px;
-    }
-    .ta-row.bot .ta-bubble {
-      background: #f3f4f6; color: #111827; border-bottom-left-radius: 3px;
-    }
-    #ta-cb-box.ta-dark .ta-row.bot .ta-bubble {
-      background: #27282e; color: #f3f4f6;
-    }
+    .ta-bubble { padding: 8px 11px; border-radius: 12px; white-space: pre-wrap; word-wrap: break-word; }
+    .ta-bubble strong { font-weight: 700; border-bottom: 1.5px solid var(--ta-accent); padding-bottom: 0.5px; }
+    .ta-row.bot .ta-bubble { background: #f3f4f6; color: #111827; border-bottom-left-radius: 3px; }
+    #ta-cb-box.ta-dark .ta-row.bot .ta-bubble { background: #27282e; color: #f3f4f6; }
     .ta-row.user .ta-bubble {
       background: var(--ta-accent); color: #111; border-bottom-right-radius: 3px; font-weight: 500;
     }
-
     #ta-cb-form {
       display: flex; align-items: center; gap: 6px; padding: 8px 10px;
       border-top: 1px solid rgba(0,0,0,.08);
@@ -123,42 +103,29 @@
       <button id="ta-cb-send" type="submit">Send</button>
     </form>
   `;
-
   document.body.append(btn, box);
 
   const msgs = box.querySelector("#ta-cb-msgs");
   const input = box.querySelector("#ta-cb-in");
 
-  // --- Plus UI Theme Color & Dark Mode Auto-Sync ---
   const syncTheme = () => {
     const html = document.documentElement;
     const body = document.body;
-
-    // 1. Dark Mode detect (Plus UI uses drK class, plus common dark flags)
     const isDark =
-      html.classList.contains("drK") ||
-      body.classList.contains("drK") ||
-      html.classList.contains("dark") ||
-      body.classList.contains("dark") ||
-      html.getAttribute("data-theme") === "dark" ||
-      body.getAttribute("data-theme") === "dark";
+      html.classList.contains("drK") || body.classList.contains("drK") ||
+      html.classList.contains("dark") || body.classList.contains("dark") ||
+      html.getAttribute("data-theme") === "dark" || body.getAttribute("data-theme") === "dark";
     box.classList.toggle("ta-dark", isDark);
 
-    // 2. Theme Color detect from Plus UI CSS variables
     const cs = getComputedStyle(html);
     const bcs = getComputedStyle(body);
     const candidates = ["--linkC", "--themeC", "--accent", "--mainC", "--primary"];
     let found = "";
     for (const v of candidates) {
       const val = (cs.getPropertyValue(v) || bcs.getPropertyValue(v) || "").trim();
-      if (val && val !== "none" && val !== "transparent") {
-        found = val;
-        break;
-      }
+      if (val && val !== "none" && val !== "transparent") { found = val; break; }
     }
-    if (found) {
-      document.documentElement.style.setProperty("--ta-accent", found);
-    }
+    if (found) document.documentElement.style.setProperty("--ta-accent", found);
   };
 
   syncTheme();
@@ -167,11 +134,9 @@
   obs.observe(document.body, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
   setInterval(syncTheme, 1500);
 
-  // Safe Markdown **bold** parser (XSS-safe)
   const formatText = (bubble, rawText) => {
     bubble.textContent = "";
-    const text = String(rawText || "");
-    const parts = text.split(/(\*\*[^*]+\*\*)/g);
+    const parts = String(rawText || "").split(/(\*\*[^*]+\*\*)/g);
     parts.forEach((p) => {
       if (p.startsWith("**") && p.endsWith("**") && p.length > 4) {
         const strong = document.createElement("strong");
@@ -186,11 +151,9 @@
   const addMsg = (text, who) => {
     const row = document.createElement("div");
     row.className = `ta-row ${who}`;
-    if (who === "bot") {
-      row.innerHTML = `<img class="ta-ava" src="${LOGO}" alt="" /><div class="ta-bubble"></div>`;
-    } else {
-      row.innerHTML = `<div class="ta-bubble"></div>`;
-    }
+    row.innerHTML = who === "bot"
+      ? `<img class="ta-ava" src="${LOGO}" alt="" /><div class="ta-bubble"></div>`
+      : `<div class="ta-bubble"></div>`;
     const bubble = row.querySelector(".ta-bubble");
     formatText(bubble, text);
     msgs.appendChild(row);
@@ -200,10 +163,7 @@
 
   const welcome = () => {
     if (msgs.children.length === 0) {
-      addMsg(
-        `Welcome! Main **${BRAND}** ka assistant hoon. Batao, aaj kis cheez mein madad karun?`,
-        "bot"
-      );
+      addMsg(`Welcome! Main **${BRAND}** ka assistant hoon. Batao, aaj kis cheez mein madad karun?`, "bot");
     }
   };
 
@@ -211,11 +171,7 @@
     const open = box.style.display === "flex";
     box.style.display = open ? "none" : "flex";
     btn.innerHTML = open ? BOT_SVG : CLOSE_SVG;
-    if (!open) {
-      syncTheme();
-      welcome();
-      input.focus();
-    }
+    if (!open) { syncTheme(); welcome(); input.focus(); }
   };
 
   box.querySelector("#ta-cb-form").onsubmit = async (e) => {
@@ -223,11 +179,9 @@
     const text = input.value.trim();
     if (!text) return;
     input.value = "";
-
     addMsg(text, "user");
     history.push({ role: "user", text });
     const typing = addMsg("Typing...", "bot");
-
     try {
       const r = await fetch(`${API}/chat`, {
         method: "POST",
@@ -243,3 +197,4 @@
     }
   };
 })();
+</script>
