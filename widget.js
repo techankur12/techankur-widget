@@ -118,6 +118,12 @@
       padding: 8px 11px; font-size: 13px; outline: none; background: transparent; color: inherit;
     }
     #ta-cb-box.ta-dark #ta-cb-in { border-color: rgba(255,255,255,.2); }
+    #ta-cb-img {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15);
+      background: rgba(0,0,0,.05); color: inherit; cursor: pointer; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    #ta-cb-box.ta-dark #ta-cb-img { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.08); }
     #ta-cb-send {
       border: 0; background: var(--ta-accent); color: #111; font-weight: 700;
       padding: 8px 12px; border-radius: 20px; cursor: pointer; font-size: 13px; flex-shrink: 0;
@@ -165,8 +171,8 @@
     </div>
     <form id="ta-cb-form">
       <input id="ta-cb-file" type="file" accept="image/*" style="display:none" />
-      <button id="ta-cb-img" type="button" class="ta-icon-btn" title="Image bhejo">📎</button>
       <input id="ta-cb-in" placeholder="Apna sawaal likho..." autocomplete="off" />
+      <button id="ta-cb-img" type="button" title="Photo / File bhejo">🖼️</button>
       <button id="ta-cb-send" type="submit">Send</button>
     </form>
   `;
@@ -213,7 +219,7 @@
   const welcome = () => {
     if (msgs.children.length === 0) {
       addMsg(
-        `Welcome! Main ${BRAND} ka assistant hoon. Text ya image bhejkar sawaal pucho.`,
+        `Welcome! Main ${BRAND} ka assistant hoon. Text ya photo bhejkar sawaal pucho.`,
         "bot"
       );
     }
